@@ -1,60 +1,83 @@
-namespace DesafioProjetoHospedagem.Models
+namespace DesafioProjetoHospedagem.Models;
+
+public class Reserva
 {
-    public class Reserva
+    public List<Pessoa> Hospedes { get; set; }
+    public Suite Suite { get; set; }
+    public int DiasReservados { get; set; }
+
+    public Reserva() { }
+
+    public Reserva(int diasReservados)
     {
-        public List<Pessoa> Hospedes { get; set; }
-        public Suite Suite { get; set; }
-        public int DiasReservados { get; set; }
+        DiasReservados = diasReservados;
+    }
 
-        public Reserva() { }
-
-        public Reserva(int diasReservados)
+    public void CadastrarHospedes(List<Pessoa> hospedes)
+    {
+        // Verificando se a capacidade é maior ou igual ao número de hóspedes sendo recebido
+        if (hospedes.Count <= Suite.Capacidade)
         {
-            DiasReservados = diasReservados;
+            Hospedes = hospedes;
         }
 
-        public void CadastrarHospedes(List<Pessoa> hospedes)
+        // Caso contrário, o programa irá mostrar um erro de exceção
+        else
         {
-            // TODO: Verificar se a capacidade é maior ou igual ao número de hóspedes sendo recebido
-            // *IMPLEMENTE AQUI*
-            if (true)
+            try
             {
-                Hospedes = hospedes;
+                throw new Exception("A capacidade da suíte é menor que o número de hóspedes.");
             }
-            else
+            catch (Exception exception)
             {
-                // TODO: Retornar uma exception caso a capacidade seja menor que o número de hóspedes recebido
-                // *IMPLEMENTE AQUI*
+                Console.WriteLine($"Erro: {exception.Message}");
             }
         }
+    }
 
-        public void CadastrarSuite(Suite suite)
-        {
-            Suite = suite;
-        }
+    public void CadastrarSuite(Suite suite)
+    {
+        Suite = suite;
+    }
 
-        public int ObterQuantidadeHospedes()
+    public int ObterQuantidadeHospedes()
+    {
+        // Retornando a quantidade de hóspedes, será zero caso a suíte não possua a capacidade de receber a quantidade total de hóspedes
+        return Hospedes?.Count ?? 0;
+    }
+
+    public decimal CalcularValorDiaria()
+    {
+        // Verificando se há hóspedes cadastrados
+        if (Hospedes == null || Hospedes.Count == 0)
         {
-            // TODO: Retorna a quantidade de hóspedes (propriedade Hospedes)
-            // *IMPLEMENTE AQUI*
+            try
+            {
+                throw new Exception("Nenhum hóspede cadastrado na reserva.");
+            }
+
+            catch (Exception exception)
+            {
+                Console.WriteLine($"Erro: {exception.Message}");
+            }
             return 0;
         }
 
-        public decimal CalcularValorDiaria()
+        else
         {
-            // TODO: Retorna o valor da diária
-            // Cálculo: DiasReservados X Suite.ValorDiaria
-            // *IMPLEMENTE AQUI*
-            decimal valor = 0;
+            // Calculando o valor total da reserva
+            decimal valorTotal = DiasReservados * Suite.ValorDiaria;
 
-            // Regra: Caso os dias reservados forem maior ou igual a 10, conceder um desconto de 10%
-            // *IMPLEMENTE AQUI*
-            if (true)
+            if (DiasReservados >= 10)
             {
-                valor = 0;
+                // valorTotal = valorTotal - (0.1*valorTotal);
+                // valorTotal-= valorTotal * 0.1M;
+                // Multiplicar por 0.9 é a mesma coisa que aplicar 10% de desconto
+                valorTotal *= 0.9M;
             }
 
-            return valor;
+            return valorTotal;
         }
+
     }
 }

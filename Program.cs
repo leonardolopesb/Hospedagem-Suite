@@ -1,25 +1,43 @@
 ﻿using System.Text;
 using DesafioProjetoHospedagem.Models;
 
-Console.OutputEncoding = Encoding.UTF8;
+// Alterando a codificação do console para suportar caracteres especiais
+// Console.OutputEncoding = Encoding.UTF8;
 
-// Cria os modelos de hóspedes e cadastra na lista de hóspedes
+// Criando os modelos de hóspedes e cadastra na lista de hóspedes
 List<Pessoa> hospedes = new List<Pessoa>();
 
-Pessoa p1 = new Pessoa(nome: "Hóspede 1");
-Pessoa p2 = new Pessoa(nome: "Hóspede 2");
+// Criando os hóspedes
+Pessoa p1 = new Pessoa(nome: "Leonardo", sobrenome: "Lopes");
+Pessoa p2 = new Pessoa(nome: "Vinicius", sobrenome: "Andrade");
+Pessoa p3 = new Pessoa(nome: "Carlos", sobrenome: "Vinicius");
 
+// Adicionando os hóspedes à lista
 hospedes.Add(p1);
 hospedes.Add(p2);
+hospedes.Add(p3);
 
-// Cria a suíte
-Suite suite = new Suite(tipoSuite: "Premium", capacidade: 2, valorDiaria: 30);
+// Criando a suíte
+Suite suite = new Suite(tipoSuite: "Suíte de Luxo", capacidade: 3, valorDiaria: 60);
 
-// Cria uma nova reserva, passando a suíte e os hóspedes
+// Criando uma nova reserva e passando a suíte e os hóspedes
 Reserva reserva = new Reserva(diasReservados: 5);
+
 reserva.CadastrarSuite(suite);
 reserva.CadastrarHospedes(hospedes);
 
-// Exibe a quantidade de hóspedes e o valor da diária
+// Exibindo no console a quantidade de hóspedes e o valor da diária
 Console.WriteLine($"Hóspedes: {reserva.ObterQuantidadeHospedes()}");
-Console.WriteLine($"Valor diária: {reserva.CalcularValorDiaria()}");
+
+foreach (var hospede in reserva.Hospedes)
+{
+    Console.WriteLine($"- {hospede.NomeCompleto}");
+}
+
+Console.WriteLine();
+Console.WriteLine($"Capacidade da suíte: {reserva.Suite.Capacidade}");
+Console.WriteLine();
+Console.WriteLine($"Dias reservados: {reserva.DiasReservados}");
+Console.WriteLine($"Valor da diária da suíte: {reserva.Suite.ValorDiaria}");
+Console.WriteLine();
+Console.WriteLine($"Valor total: {reserva.CalcularValorDiaria()}");
