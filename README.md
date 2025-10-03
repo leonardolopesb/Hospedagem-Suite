@@ -22,7 +22,7 @@ HotelReserva/
 ### Passos para rodar o projeto
 1. Clone este repositório:
    ```bash
-   git clone https://github.com/seu-usuario/HotelReserva.git
+   git clone https://github.com/leonardolopesb/HotelReserva.git
    cd HotelReserva
    ```
 2. Compile e execute:
